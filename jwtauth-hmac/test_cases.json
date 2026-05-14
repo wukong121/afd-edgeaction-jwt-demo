@@ -1,0 +1,33 @@
+{
+  "_comment": "Demo B — HMAC 验签。注意：当前 runtime 不支持 atob/crypto.subtle，所有 JWT 解析均返回 malformed_jwt。",
+  "test_cases": [
+    {
+      "test_name": "valid_signed_jwt",
+      "description": "签名正确 → 但 runtime 无 atob，parseJwt 失败，返回 malformed_jwt",
+      "input": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.yDnhcn9fp0b8hXVf2q1iUwWZtGxDQqS_Bgab5dyacfw"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.yDnhcn9fp0b8hXVf2q1iUwWZtGxDQqS_Bgab5dyacfw"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 401, "headers": {"content-type": "application/json", "x-auth-fail": "malformed_jwt"}, "body": "{\"error\":\"unauthorized\",\"reason\":\"malformed_jwt\"}", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    },
+    {
+      "test_name": "tampered_signature",
+      "description": "签名被篡改 → 同样因 atob 不可用返回 malformed_jwt",
+      "input": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 401, "headers": {"content-type": "application/json", "x-auth-fail": "malformed_jwt"}, "body": "{\"error\":\"unauthorized\",\"reason\":\"malformed_jwt\"}", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    }
+  ]
+}

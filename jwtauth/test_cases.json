@@ -1,0 +1,88 @@
+{
+  "test_cases": [
+    {
+      "test_name": "valid_token_in_authorization_header",
+      "description": "合法 JWT → 放行 + 注入 x-user-* headers",
+      "input": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.yDnhcn9fp0b8hXVf2q1iUwWZtGxDQqS_Bgab5dyacfw"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.yDnhcn9fp0b8hXVf2q1iUwWZtGxDQqS_Bgab5dyacfw", "x-user-id": "user-123", "x-user-email": "alice@contoso.com", "x-user-name": "Alice", "x-user-roles": "user,admin"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    },
+    {
+      "test_name": "valid_token_in_cookie",
+      "description": "合法 JWT 在 Cookie 里 → 放行 + 注入 headers",
+      "input": {
+        "request": {"uri": "/dashboard", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "cookie": "session=abc; id_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.yDnhcn9fp0b8hXVf2q1iUwWZtGxDQqS_Bgab5dyacfw; theme=dark"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/dashboard", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "cookie": "session=abc; id_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxODEwMjgwNTI3fQ.yDnhcn9fp0b8hXVf2q1iUwWZtGxDQqS_Bgab5dyacfw; theme=dark", "x-user-id": "user-123", "x-user-email": "alice@contoso.com", "x-user-name": "Alice", "x-user-roles": "user,admin"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    },
+    {
+      "test_name": "missing_token",
+      "description": "未携带 token → 302 重定向到登录页",
+      "input": {
+        "request": {"uri": "/private", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/private", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 302, "headers": {"location": "https://login.contoso.com/signin?returnUrl=%2Fprivate"}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    },
+    {
+      "test_name": "expired_token",
+      "description": "过期 token → 401",
+      "input": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxNzc4NzQ0NDY3fQ.9WRaZmFkQL7MS5T8cAM6SUitW6x-Obfa-VeRPZsW-xs"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3YyLjAiLCJhdWQiOiJhcGk6Ly95b3VyLWFwcC1pZCIsInN1YiI6InVzZXItMTIzIiwiZW1haWwiOiJhbGljZUBjb250b3NvLmNvbSIsIm5hbWUiOiJBbGljZSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdLCJpYXQiOjE3Nzg3NDQ1MjcsIm5iZiI6MTc3ODc0NDUyNywiZXhwIjoxNzc4NzQ0NDY3fQ.9WRaZmFkQL7MS5T8cAM6SUitW6x-Obfa-VeRPZsW-xs"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 401, "headers": {"content-type": "application/json", "x-auth-fail": "expired"}, "body": "{\"error\":\"unauthorized\",\"reason\":\"expired\"}", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    },
+    {
+      "test_name": "bad_issuer",
+      "description": "issuer 不匹配 → 401",
+      "input": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2V2aWwuY29tIiwiYXVkIjoiYXBpOi8veW91ci1hcHAtaWQiLCJzdWIiOiJ1c2VyLTEyMyIsImVtYWlsIjoiYWxpY2VAY29udG9zby5jb20iLCJuYW1lIjoiQWxpY2UiLCJyb2xlcyI6WyJ1c2VyIiwiYWRtaW4iXSwiaWF0IjoxNzc4NzQ0NTI4LCJuYmYiOjE3Nzg3NDQ1MjgsImV4cCI6MTgxMDI4MDUyOH0.XLX3STDBZSFMqLr-HmJ132Xn66mEiXYFKjij_0kVBuU"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2V2aWwuY29tIiwiYXVkIjoiYXBpOi8veW91ci1hcHAtaWQiLCJzdWIiOiJ1c2VyLTEyMyIsImVtYWlsIjoiYWxpY2VAY29udG9zby5jb20iLCJuYW1lIjoiQWxpY2UiLCJyb2xlcyI6WyJ1c2VyIiwiYWRtaW4iXSwiaWF0IjoxNzc4NzQ0NTI4LCJuYmYiOjE3Nzg3NDQ1MjgsImV4cCI6MTgxMDI4MDUyOH0.XLX3STDBZSFMqLr-HmJ132Xn66mEiXYFKjij_0kVBuU"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 401, "headers": {"content-type": "application/json", "x-auth-fail": "bad_issuer"}, "body": "{\"error\":\"unauthorized\",\"reason\":\"bad_issuer\"}", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    },
+    {
+      "test_name": "malformed_token",
+      "description": "格式错误 → 401",
+      "input": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer not.a.valid.jwt"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 0, "headers": {}, "body": "", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      },
+      "expected": {
+        "request": {"uri": "/api/data", "method": "GET", "query_string": "", "headers": {"host": "example.azurefd.net", "authorization": "Bearer not.a.valid.jwt"}, "body": ""},
+        "origin_data": [], "response": {"response_code": 401, "headers": {"content-type": "application/json", "x-auth-fail": "malformed_jwt"}, "body": "{\"error\":\"unauthorized\",\"reason\":\"malformed_jwt\"}", "set_cookie_headers": []},
+        "hook_point": 0, "context": {}, "origin": {"id": 0, "host": "", "http_port": 0, "https_port": 0}
+      }
+    }
+  ]
+}

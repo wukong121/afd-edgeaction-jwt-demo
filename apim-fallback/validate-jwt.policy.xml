@@ -1,0 +1,41 @@
+<!--
+   APIM GA 兜底方案：用 validate-jwt policy 替代 Edge Actions 做 JWT 校验
+   适用场景：客户对 Preview 没信心、需要 SLA、需要 RS256 + JWKS 自动获取
+   部署位置：APIM 的 inbound policy（API 级别 / Operation 级别）
+-->
+<policies>
+    <inbound>
+        <base />
+        <validate-jwt header-name="Authorization"
+                      failed-validation-httpcode="401"
+                      failed-validation-error-message="Unauthorized"
+                      require-expiration-time="true"
+                      require-signed-tokens="true"
+                      clock-skew="60">
+            <openid-config url="https://login.microsoftonline.com/<your-tenant-id>/v2.0/.well-known/openid-configuration" />
+            <audiences>
+                <audience>api://your-app-id</audience>
+            </audiences>
+            <issuers>
+                <issuer>https://login.microsoftonline.com/<your-tenant-id>/v2.0</issuer>
+            </issuers>
+            <required-claims>
+                <claim name="roles" match="any">
+                    <value>user</value>
+                    <value>admin</value>
+                </claim>
+            </required-claims>
+        </validate-jwt>
+
+        <!-- 透传 claims 到后端 -->
+        <set-header name="x-user-id" exists-action="override">
+            <value>@(((Jwt)context.Variables["jwt"])?.Claims.GetValueOrDefault("sub", ""))</value>
+        </set-header>
+        <set-header name="x-user-email" exists-action="override">
+            <value>@(((Jwt)context.Variables["jwt"])?.Claims.GetValueOrDefault("email", ""))</value>
+        </set-header>
+    </inbound>
+    <backend><base /></backend>
+    <outbound><base /></outbound>
+    <on-error><base /></on-error>
+</policies>
